@@ -31,6 +31,18 @@ lein uberjar
 java -jar target/save-meta.jar path...
 ```
 
+The `bin/save-meta` launcher runs that jar. To install it as a command (if
+`~/bin` is on your `PATH`), run these from the project directory:
+
+```bash
+mkdir -p "$HOME/bin"
+ln -s "$(pwd)/bin/save-meta" "$HOME/bin/save-meta"
+save-meta --help
+```
+
+Rebuild with `lein uberjar` after updating the project; the launcher will use
+the rebuilt jar.
+
 Images must live at `.../yyyy/mm/project/filename.ext`. The year, month and
 project come from the directory names; the version is the filename without
 its final extension. The image id is `year + month + project + version`.

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+source_path="${BASH_SOURCE[0]}"
+while [[ -L "$source_path" ]]; do
+  source_dir="$(cd -P "$(dirname "$source_path")" >/dev/null 2>&1 && pwd)"
+  target="$(readlink "$source_path")"
+  if [[ "$target" == /* ]]; then
+    source_path="$target"
+  else
+    source_path="$source_dir/$target"
+  fi
+done
+
+script_dir="$(cd -P "$(dirname "$source_path")" >/dev/null 2>&1 && pwd)"
+project_dir="$(cd "$script_dir/.." >/dev/null 2>&1 && pwd)"
+jar="$project_dir/target/save-meta.jar"
+
+if [[ ! -f "$jar" ]]; then
+  printf 'save-meta: executable jar not found: %s\n' "$jar" >&2
+  printf 'Build it from the project directory with: lein uberjar\n' >&2
+  exit 1
+fi
+
+exec java -jar "$jar" "$@"
